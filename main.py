@@ -15,7 +15,12 @@ LINE = (
 
 
 def check_line(line: str) -> str:
-    """Return the line unchanged when it fits the one-line gate."""
+    """Return the line unchanged when it fits the one-line gate.
+
+    The gate is 1-200 characters on a single line, so the apology
+    has to land in one breath: borrowed, empty, sorry, and the
+    alphabetical list written twice as the only compensation.
+    """
     if not 1 <= len(line) <= 200:
         raise ValueError(f"line is {len(line)} characters, gate is 1-200")
     if "\n" in line or "\r" in line:
